@@ -438,6 +438,28 @@
             border-color: var(--primary);
         }
         
+        /* Leaflet Map Styles */
+        .leaflet-container {
+            height: 100%;
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        /* Hide Leaflet attribution */
+        .leaflet-control-attribution {
+            display: none !important;
+        }
+        
+        /* Hide Leaflet logo */
+        .leaflet-control-attribution a[href*="leafletjs.com"] {
+            display: none !important;
+        }
+        
+        /* Hide OpenStreetMap attribution */
+        .leaflet-control-attribution a[href*="openstreetmap.org"] {
+            display: none !important;
+        }
+        
         /* Maps */
         .map-container {
             height: 400px;
@@ -792,6 +814,7 @@
                     <li role="none"><a href="#zones" class="nav-link" onclick="showPage('zones')" role="menuitem" aria-label="Aller aux zones sûres"><i class="fas fa-shield-alt" aria-hidden="true"></i> Zones Sûres</a></li>
                     <li role="none"><a href="#contacts" class="nav-link" onclick="showPage('contacts')" role="menuitem" aria-label="Aller aux contacts"><i class="fas fa-address-book" aria-hidden="true"></i> Contacts</a></li>
                     <li role="none"><a href="#premium" class="nav-link" onclick="showPage('premium')" role="menuitem" aria-label="Aller à Premium"><i class="fas fa-crown" aria-hidden="true"></i> Premium</a></li>
+                    <li role="none"><a href="#contact" class="nav-link" onclick="showPage('contact')" role="menuitem" aria-label="Aller au contact"><i class="fas fa-envelope" aria-hidden="true"></i> Contact</a></li>
                 </ul>
             </aside>
 
@@ -1164,87 +1187,257 @@
                             <div class="form-group">
                                 <label class="form-label">
                                     <input type="checkbox"> Rapports quotidiens
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Page -->
+                <div id="contact-page" class="page" style="display: none;">
+                    <h1 class="page-title"><i class="fas fa-envelope"></i> Contactez-nous</h1>
+                    
+                    <!-- Contact Info Cards -->
+                    <div class="status-grid" style="margin-bottom: 2rem;">
+                        <div class="status-card" style="background: linear-gradient(135deg, #4CAF50, #45a049);">
+                            <div class="status-icon" style="color: white;">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="status-value" style="color: white;">+33 1 23 45 67 89</div>
+                            <div class="status-label" style="color: rgba(255,255,255,0.9);">Support Téléphone</div>
+                        </div>
+                        
+                        <div class="status-card" style="background: linear-gradient(135deg, #2196F3, #1976D2);">
+                            <div class="status-icon" style="color: white;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="status-value" style="color: white; font-size: 1rem;">support@terranokids.fr</div>
+                            <div class="status-label" style="color: rgba(255,255,255,0.9);">Email Support</div>
+                        </div>
+                        
+                        <div class="status-card" style="background: linear-gradient(135deg, #FF9800, #F57C00);">
+                            <div class="status-icon" style="color: white;">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="status-value" style="color: white;">24/7</div>
+                            <div class="status-label" style="color: rgba(255,255,255,0.9);">Disponibilité</div>
+                        </div>
+                        
+                        <div class="status-card" style="background: linear-gradient(135deg, #9C27B0, #7B1FA2);">
+                            <div class="status-icon" style="color: white;">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="status-value" style="color: white;">< 2h</div>
+                            <div class="status-label" style="color: rgba(255,255,255,0.9);">Temps Réponse</div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="card" style="margin-bottom: 2rem;">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fas fa-paper-plane"></i> Envoyez-nous un Message</h3>
+                        </div>
+                        
+                        <form id="contact-form" style="display: grid; gap: 1.5rem;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div class="form-group">
+                                    <label class="form-label" for="contact-name">Nom complet *</label>
+                                    <input type="text" id="contact-name" class="form-input" placeholder="Votre nom et prénom" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="contact-email">Email *</label>
+                                    <input type="email" id="contact-email" class="form-input" placeholder="votre@email.fr" required>
+                                </div>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div class="form-group">
+                                    <label class="form-label" for="contact-phone">Téléphone</label>
+                                    <input type="tel" id="contact-phone" class="form-input" placeholder="06 12 34 56 78">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="contact-subject">Sujet *</label>
+                                    <select id="contact-subject" class="form-input" required>
+                                        <option value="">Sélectionnez un sujet</option>
+                                        <option value="support">Support technique</option>
+                                        <option value="billing">Facturation</option>
+                                        <option value="feature">Demande de fonctionnalité</option>
+                                        <option value="bug">Signaler un bug</option>
+                                        <option value="partnership">Partenariat</option>
+                                        <option value="other">Autre</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="contact-message">Message *</label>
+                                <textarea id="contact-message" class="form-input" rows="6" placeholder="Décrivez votre demande en détail..." required style="resize: vertical; min-height: 120px;"></textarea>
+                            </div>
+                            
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem;">
+                                <input type="checkbox" id="contact-privacy" required>
+                                <label for="contact-privacy" style="font-size: 0.9rem; color: var(--gray-600);">
+                                    J'accepte la <a href="#" style="color: var(--primary);">politique de confidentialité</a> et le traitement de mes données personnelles
                                 </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" onclick="submitContactForm(); return false;" style="padding: 1rem 2rem; font-size: 1.1rem; justify-self: start;">
+                                <i class="fas fa-paper-plane"></i> Envoyer le Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Company Info -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <!-- About Us -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-building"></i> À Propos de TerranoKids</h3>
+                            </div>
+                            <div style="line-height: 1.6;">
+                                <p style="margin-bottom: 1rem;">
+                                    <strong>TerranoKids</strong> est une entreprise française spécialisée dans la sécurité familiale et la protection des enfants grâce aux technologies modernes.
+                                </p>
+                                <p style="margin-bottom: 1rem;">
+                                    Fondée en 2023, notre mission est de donner aux parents la tranquillité d'esprit en leur offrant des outils de surveillance et de communication avancés.
+                                </p>
+                                <div style="background: var(--gray-50); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                                    <strong style="color: var(--primary);">Notre Vision :</strong><br>
+                                    Créer un monde où chaque enfant peut grandir en sécurité grâce à la technologie au service des familles.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Office Info -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-map-marker-alt"></i> Nos Bureaux</h3>
+                            </div>
+                            <div style="line-height: 1.8;">
+                                <div style="margin-bottom: 1.5rem;">
+                                    <strong style="color: var(--primary);">Siège Social - Paris</strong><br>
+                                    <i class="fas fa-map-marker-alt" style="color: var(--gray-500); margin-right: 0.5rem;"></i>
+                                    42 Avenue des Champs-Élysées<br>
+                                    75008 Paris, France
+                                </div>
+                                
+                                <div style="margin-bottom: 1.5rem;">
+                                    <strong style="color: var(--primary);">Centre R&D - Lyon</strong><br>
+                                    <i class="fas fa-map-marker-alt" style="color: var(--gray-500); margin-right: 0.5rem;"></i>
+                                    15 Rue de la République<br>
+                                    69002 Lyon, France
+                                </div>
+                                
+                                <div style="background: var(--info); color: white; padding: 1rem; border-radius: 8px;">
+                                    <i class="fas fa-info-circle"></i> <strong>Horaires d'ouverture :</strong><br>
+                                    Lundi - Vendredi : 9h00 - 18h00<br>
+                                    Support d'urgence : 24h/24, 7j/7
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Contact -->
+                    <div class="card" style="margin-top: 2rem;">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fas fa-question-circle"></i> Questions Fréquentes - Support</h3>
+                        </div>
+                        
+                        <div>
+                            <!-- FAQ Item 1 -->
+                            <div style="border-bottom: 1px solid #eee; padding-bottom: 1rem; margin-bottom: 1rem;">
+                                <div style="font-weight: bold; margin-bottom: 0.5rem; cursor: pointer;" onclick="toggleFAQ('contact-faq1')">
+                                    <i class="fas fa-chevron-right" id="contact-faq1-icon"></i> Comment puis-je obtenir de l'aide rapidement ?
+                                </div>
+                                <div id="contact-faq1-content" style="display: none; color: var(--gray-600); padding-left: 1rem;">
+                                    Pour une assistance immédiate, utilisez le chat en direct sur notre site web ou appelez notre ligne d'urgence 24/7. Les abonnés Premium bénéficient d'une priorité de traitement.
+                                </div>
+                            </div>
+
+                            <!-- FAQ Item 2 -->
+                            <div style="border-bottom: 1px solid #eee; padding-bottom: 1rem; margin-bottom: 1rem;">
+                                <div style="font-weight: bold; margin-bottom: 0.5rem; cursor: pointer;" onclick="toggleFAQ('contact-faq2')">
+                                    <i class="fas fa-chevron-right" id="contact-faq2-icon"></i> Quels sont vos délais de réponse ?
+                                </div>
+                                <div id="contact-faq2-content" style="display: none; color: var(--gray-600); padding-left: 1rem;">
+                                    Email : 24h maximum • Téléphone : Immédiat • Chat : < 5 minutes • Premium : < 2h garanties
+                                </div>
+                            </div>
+
+                            <!-- FAQ Item 3 -->
+                            <div style="border-bottom: 1px solid #eee; padding-bottom: 1rem; margin-bottom: 1rem;">
+                                <div style="font-weight: bold; margin-bottom: 0.5rem; cursor: pointer;" onclick="toggleFAQ('contact-faq3')">
+                                    <i class="fas fa-chevron-right" id="contact-faq3-icon"></i> Puis-je programmer un appel avec un expert ?
+                                </div>
+                                <div id="contact-faq3-content" style="display: none; color: var(--gray-600); padding-left: 1rem;">
+                                    Oui ! Les abonnés Premium peuvent réserver un créneau de consultation personnalisée avec nos experts en sécurité familiale.
+                                </div>
+                            </div>
+
+                            <!-- FAQ Item 4 -->
+                            <div style="padding-bottom: 1rem;">
+                                <div style="font-weight: bold; margin-bottom: 0.5rem; cursor: pointer;" onclick="toggleFAQ('contact-faq4')">
+                                    <i class="fas fa-chevron-right" id="contact-faq4-icon"></i> Comment signaler un problème urgent ?
+                                </div>
+                                <div id="contact-faq4-content" style="display: none; color: var(--gray-600); padding-left: 1rem;">
+                                    Pour les urgences de sécurité, appelez immédiatement le +33 1 23 45 67 89 ou utilisez la fonction SOS dans l'application.
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Alerts SOS Page -->
+            <!-- Content Area -->SOS Page -->
             <div id="alerts-page" class="page" style="display: none;">
                 <h1 class="page-title"><i class="fas fa-exclamation-triangle"></i> Alertes SOS</h1>
                 
-                <!-- Emergency Actions -->
-                <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
-                    <!-- SOS Button -->
-                    <div class="card" style="background: linear-gradient(135deg, #dc3545, #c82333); color: white; text-align: center;">
-                        <div style="padding: 2rem; text-align: center;">
-                            <div style="font-size: 4rem; margin-bottom: 1rem;" aria-hidden="true">
-                                🚨
-                            </div>
-                            <h3 style="margin-bottom: 1rem; color: white;">URGENCE</h3>
-                            <button id="sos-button" class="btn" onclick="triggerSOS()" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid white; padding: 1rem 2rem; font-size: 1.2rem; font-weight: bold; border-radius: 50px; cursor: pointer; transition: all 0.3s ease;" role="button" aria-label="Déclencher une alerte SOS d'urgence" tabindex="0">
-                                <i class="fas fa-phone" aria-hidden="true"></i> DÉCLENCHER SOS
-                            </button>
-                        </div>    <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.9;">
-                                Appuyez en cas d'urgence immédiate
-                            </p>
+                <!-- SOS Button -->
+                <div class="card" style="text-align: center; background: linear-gradient(135deg, #dc3545, #c82333); color: white; margin-bottom: 2rem;">
+                    <div style="padding: 2rem;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h2 style="margin-bottom: 1rem; color: white;">Urgence Détectée</h2>
+                        <p style="margin-bottom: 2rem; opacity: 0.9;">Appuyez et maintenez le bouton SOS pendant 3 secondes pour déclencher une alerte d'urgence.</p>
+                        
+                        <button id="sos-button" class="btn" onclick="triggerSOS()" onmousedown="startSOSCountdown()" onmouseup="cancelSOSCountdown()" ontouchstart="startSOSCountdown()" ontouchend="cancelSOSCountdown()" style="background: white; color: #dc3545; font-size: 1.5rem; padding: 2rem 3rem; border-radius: 50%; width: 150px; height: 150px; border: 5px solid white; box-shadow: 0 8px 25px rgba(0,0,0,0.3); transition: all 0.3s; position: relative;" aria-label="Bouton SOS d'urgence">
+                            <div id="sos-text">SOS</div>
+                            <div id="sos-countdown" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2rem; font-weight: bold;">3</div>
+                        </button>
+                        
+                        <div style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.8;">
+                            <i class="fas fa-info-circle"></i> L'alerte sera envoyée à tous vos contacts d'urgence
                         </div>
                     </div>
+                </div>
 
-                    <!-- Quick Actions -->
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Actions Rapides</h3>
-                        </div>
-                        <div style="display: grid; gap: 1rem; padding: 1rem;">
-                            <button class="btn btn-warning" onclick="sendLocationAlert()" style="padding: 1rem; text-align: left;">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <div style="margin-left: 1rem; display: inline-block;">
-                                    <strong>Partager Position</strong>
-                                    <div style="font-size: 0.8rem; opacity: 0.8;">Envoyer ma localisation</div>
-                                </div>
-                            </button>
-                            <button class="btn btn-info" onclick="requestPickup()" style="padding: 1rem; text-align: left;">
-                                <i class="fas fa-car"></i>
-                                <div style="margin-left: 1rem; display: inline-block;">
-                                    <strong>Demander Récupération</strong>
-                                    <div style="font-size: 0.8rem; opacity: 0.8;">Besoin d'être récupéré(e)</div>
-                                </div>
-                            </button>
-                            <button class="btn btn-secondary" onclick="sendSafeMessage()" style="padding: 1rem; text-align: left;">
-                                <i class="fas fa-check-circle"></i>
-                                <div style="margin-left: 1rem; display: inline-block;">
-                                    <strong>Signal "Tout va bien"</strong>
-                                    <div style="font-size: 0.8rem; opacity: 0.8;">Rassurer la famille</div>
-                                </div>
-                            </button>
-                        </div>
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Actions Rapides</h3>
+                        <span style="background: var(--warning); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">Non-urgence</span>
                     </div>
-
-                    <!-- Emergency Map -->
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Localisation d'Urgence</h3>
-                            <button class="btn btn-primary" onclick="refreshEmergencyMap()" style="padding: 0.5rem;">
-                                <i class="fas fa-sync"></i>
-                            </button>
-                        </div>
-                        <div style="position: relative; height: 300px; overflow: hidden; border-radius: 8px; background: #f8f9fa;">
-                            <div id="emergency-map" style="width: 100%; height: 100%; border-radius: 8px; z-index: 1;"></div>
-                            <div id="emergency-location-info" style="position: absolute; bottom: 10px; left: 10px; right: 10px; background: rgba(0,0,0,0.8); color: white; padding: 0.5rem; border-radius: 5px; font-size: 0.8rem; text-align: center; z-index: 1000;">
-                                <i class="fas fa-map-marker-alt"></i> <span id="emergency-location-text">Chargement de la carte d'urgence...</span>
+                    <div style="display: grid; gap: 1rem; padding: 1rem;">
+                        <button class="btn btn-warning" onclick="sendLocationAlert()" style="padding: 1rem; text-align: left;">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div style="margin-left: 1rem; display: inline-block;">
+                                <strong>Partager Position</strong>
+                                <div style="font-size: 0.8rem; opacity: 0.8;">Envoyer ma localisation</div>
                             </div>
-                            <div id="emergency-map-loading" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #f8f9fa; display: flex; align-items: center; justify-content: center; z-index: 999;">
-                                <div style="text-align: center;">
-                                    <div style="font-size: 2rem; color: #dc3545; margin-bottom: 1rem;">
-                                        <i class="fas fa-spinner fa-spin"></i>
-                                    </div>
-                                    <div style="color: #666;">Initialisation carte d'urgence...</div>
-                                </div>
+                        </button>
+                        <button class="btn btn-info" onclick="requestPickup()" style="padding: 1rem; text-align: left;">
+                            <i class="fas fa-car"></i>
+                            <div style="margin-left: 1rem; display: inline-block;">
+                                <strong>Demander Récupération</strong>
+                                <div style="font-size: 0.8rem; opacity: 0.8;">Besoin d'être récupéré(e)</div>
                             </div>
-                        </div>
+                        </button>
+                        <button class="btn btn-secondary" onclick="sendSafeMessage()" style="padding: 1rem; text-align: left;">
+                            <i class="fas fa-check-circle"></i>
+                            <div style="margin-left: 1rem; display: inline-block;">
+                                <strong>Signal "Tout va bien"</strong>
+                                <div style="font-size: 0.8rem; opacity: 0.8;">Rassurer la famille</div>
+                            </div>
+                        </button>
                     </div>
                 </div>
 
@@ -1330,7 +1523,15 @@
                 <div class="card">
                     <div class="card-header">
                         <h3 class="card-title">Contacts d'Urgence</h3>
-                        <button class="btn btn-primary" onclick="addEmergencyContact()">
+                        <a href="#" class="nav-link" onclick="showPage('premium')">
+                        <i class="fas fa-crown"></i>
+                        <span>Premium</span>
+                    </a>
+                    <a href="#" class="nav-link" onclick="showPage('contact')">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contact</span>
+                    </a>
+                    <button class="btn btn-primary" onclick="addEmergencyContact()">
                             <i class="fas fa-plus"></i> Ajouter
                         </button>
                     </div>
@@ -1581,22 +1782,250 @@
                 <div id="contacts-page" class="page" style="display: none;">
                     <h1 class="page-title"><i class="fas fa-address-book"></i> Gestion des Contacts</h1>
                     
-                    <!-- Add Contact Form -->
+                    <!-- Quick Actions -->
+                    <div class="status-grid" style="margin-bottom: 2rem;">
+                        <div class="status-card">
+                            <div class="status-value" id="total-contacts">8</div>
+                            <div class="status-label">Contacts Total</div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-value" id="emergency-contacts">3</div>
+                            <div class="status-label">Urgence</div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-value" id="family-contacts">4</div>
+                            <div class="status-label">Famille</div>
+                        </div>
+                        <div class="status-card">
+                            <div class="status-value" id="professional-contacts">1</div>
+                            <div class="status-label">Professionnel</div>
+                        </div>
+                    </div>
+
+                    <!-- Add Contact Button -->
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <button class="btn btn-primary" onclick="addContact()" style="padding: 1rem 2rem; font-size: 1.1rem;">
+                            <i class="fas fa-user-plus"></i> Ajouter un Contact
+                        </button>
+                    </div>
+
+                    <!-- Emergency Contacts -->
                     <div class="card" style="margin-bottom: 2rem;">
                         <div class="card-header">
-                            <h3 class="card-title">Ajouter un Contact</h3>
+                            <h3 class="card-title" style="color: #dc3545;"><i class="fas fa-exclamation-triangle"></i> Contacts d'Urgence</h3>
+                            <span style="background: #dc3545; color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">Priorité Max</span>
                         </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                            <div class="form-group">
-                                <label class="form-label">Nom complet</label>
-                                <input type="text" class="form-input" id="contact-name" placeholder="Ex: Grand-mère Marie">
+                        <div id="emergency-contacts-list">
+                            <!-- Emergency Contact 1 -->
+                            <div class="contact-item" style="display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid #eee;">
+                                <div style="width: 60px; height: 60px; background: #dc3545; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: bold; margin-right: 1rem;">
+                                    M
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <strong style="font-size: 1.1rem;">Maman</strong>
+                                        <span style="background: #dc3545; color: white; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.7rem;">URGENCE</span>
+                                    </div>
+                                    <div style="color: var(--gray-600); margin: 0.3rem 0;">
+                                        <i class="fas fa-phone"></i> 06 12 34 56 78
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: var(--gray-500);">
+                                        <i class="fas fa-heart"></i> Relation: Parent • <i class="fas fa-clock"></i> Disponible 24/7
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button class="btn btn-success" onclick="callContact('06 12 34 56 78')" style="padding: 0.5rem;">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                    <button class="btn btn-info" onclick="messageContact('Maman')" style="padding: 0.5rem;">
+                                        <i class="fas fa-sms"></i>
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="editContact('emergency-1')" style="padding: 0.5rem;">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label class="form-label">Téléphone</label>
-                                <input type="tel" class="form-input" id="contact-phone" placeholder="06 12 34 56 78">
+
+                            <!-- Emergency Contact 2 -->
+                            <div class="contact-item" style="display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid #eee;">
+                                <div style="width: 60px; height: 60px; background: #dc3545; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: bold; margin-right: 1rem;">
+                                    P
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <strong style="font-size: 1.1rem;">Papa</strong>
+                                        <span style="background: #dc3545; color: white; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.7rem;">URGENCE</span>
+                                    </div>
+                                    <div style="color: var(--gray-600); margin: 0.3rem 0;">
+                                        <i class="fas fa-phone"></i> 06 87 65 43 21
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: var(--gray-500);">
+                                        <i class="fas fa-heart"></i> Relation: Parent • <i class="fas fa-clock"></i> Disponible 24/7
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button class="btn btn-success" onclick="callContact('06 87 65 43 21')" style="padding: 0.5rem;">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                    <button class="btn btn-info" onclick="messageContact('Papa')" style="padding: 0.5rem;">
+                                        <i class="fas fa-sms"></i>
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="editContact('emergency-2')" style="padding: 0.5rem;">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label class="form-label">Relation</label>
+
+                            <!-- Emergency Contact 3 -->
+                            <div class="contact-item" style="display: flex; align-items: center; padding: 1rem;">
+                                <div style="width: 60px; height: 60px; background: #dc3545; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: bold; margin-right: 1rem;">
+                                    G
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <strong style="font-size: 1.1rem;">Grand-mère Marie</strong>
+                                        <span style="background: #dc3545; color: white; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.7rem;">URGENCE</span>
+                                    </div>
+                                    <div style="color: var(--gray-600); margin: 0.3rem 0;">
+                                        <i class="fas fa-phone"></i> 01 23 45 67 89
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: var(--gray-500);">
+                                        <i class="fas fa-heart"></i> Relation: Grand-parent • <i class="fas fa-clock"></i> 8h-20h
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button class="btn btn-success" onclick="callContact('01 23 45 67 89')" style="padding: 0.5rem;">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                    <button class="btn btn-info" onclick="messageContact('Grand-mère Marie')" style="padding: 0.5rem;">
+                                        <i class="fas fa-sms"></i>
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="editContact('emergency-3')" style="padding: 0.5rem;">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Family Contacts -->
+                    <div class="card" style="margin-bottom: 2rem;">
+                        <div class="card-header">
+                            <h3 class="card-title" style="color: var(--primary);"><i class="fas fa-users"></i> Contacts Famille</h3>
+                            <button class="btn btn-outline-primary" onclick="addFamilyContact()" style="padding: 0.5rem 1rem;">
+                                <i class="fas fa-plus"></i> Ajouter
+                            </button>
+                        </div>
+                        <div id="family-contacts-list">
+                            <!-- Family Contact 1 -->
+                            <div class="contact-item" style="display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid #eee;">
+                                <div style="width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: bold; margin-right: 1rem;">
+                                    T
+                                </div>
+                                <div style="flex: 1;">
+                                    <strong>Tante Sophie</strong>
+                                    <div style="color: var(--gray-600); font-size: 0.9rem;">
+                                        <i class="fas fa-phone"></i> 06 11 22 33 44
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: var(--gray-500);">
+                                        <i class="fas fa-user-friends"></i> Famille élargie
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button class="btn btn-success" onclick="callContact('06 11 22 33 44')" style="padding: 0.4rem;">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                    <button class="btn btn-info" onclick="messageContact('Tante Sophie')" style="padding: 0.4rem;">
+                                        <i class="fas fa-sms"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Family Contact 2 -->
+                            <div class="contact-item" style="display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid #eee;">
+                                <div style="width: 50px; height: 50px; background: var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: bold; margin-right: 1rem;">
+                                    O
+                                </div>
+                                <div style="flex: 1;">
+                                    <strong>Oncle Pierre</strong>
+                                    <div style="color: var(--gray-600); font-size: 0.9rem;">
+                                        <i class="fas fa-phone"></i> 06 55 66 77 88
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: var(--gray-500);">
+                                        <i class="fas fa-user-friends"></i> Famille élargie
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button class="btn btn-success" onclick="callContact('06 55 66 77 88')" style="padding: 0.4rem;">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                    <button class="btn btn-info" onclick="messageContact('Oncle Pierre')" style="padding: 0.4rem;">
+                                        <i class="fas fa-sms"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Professional Contacts -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title" style="color: var(--info);"><i class="fas fa-briefcase"></i> Contacts Professionnels</h3>
+                            <button class="btn btn-outline-info" onclick="addProfessionalContact()" style="padding: 0.5rem 1rem;">
+                                <i class="fas fa-plus"></i> Ajouter
+                            </button>
+                        </div>
+                        <div id="professional-contacts-list">
+                            <!-- Professional Contact 1 -->
+                            <div class="contact-item" style="display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid #eee;">
+                                <div style="width: 50px; height: 50px; background: var(--info); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: bold; margin-right: 1rem;">
+                                    E
+                                </div>
+                                <div style="flex: 1;">
+                                    <strong>École Primaire Terrano</strong>
+                                    <div style="color: var(--gray-600); font-size: 0.9rem;">
+                                        <i class="fas fa-phone"></i> 01 42 33 44 55
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: var(--gray-500);">
+                                        <i class="fas fa-school"></i> Établissement scolaire • 8h-17h
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button class="btn btn-success" onclick="callContact('01 42 33 44 55')" style="padding: 0.4rem;">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                    <button class="btn btn-info" onclick="messageContact('École')" style="padding: 0.4rem;">
+                                        <i class="fas fa-envelope"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Professional Contact 2 -->
+                            <div class="contact-item" style="display: flex; align-items: center; padding: 1rem;">
+                                <div style="width: 50px; height: 50px; background: #28a745; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: bold; margin-right: 1rem;">
+                                    D
+                                </div>
+                                <div style="flex: 1;">
+                                    <strong>Dr. Martin (Pédiatre)</strong>
+                                    <div style="color: var(--gray-600); font-size: 0.9rem;">
+                                        <i class="fas fa-phone"></i> 01 23 45 67 89
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: var(--gray-500);">
+                                        <i class="fas fa-user-md"></i> Médecin • Sur RDV
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button class="btn btn-success" onclick="callContact('01 23 45 67 89')" style="padding: 0.4rem;">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                    <button class="btn btn-info" onclick="messageContact('Dr. Martin')" style="padding: 0.4rem;">
+                                        <i class="fas fa-envelope"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                                 <select class="form-input" id="contact-relation">
                                     <option value="">Sélectionner...</option>
                                     <option value="parent">Parent</option>
@@ -3926,6 +4355,245 @@
             touchStartX = 0;
             touchStartY = 0;
         });
+
+        // Contact Management Functions
+        function addContact() {
+            // Create modal for adding contact
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+                background: rgba(0,0,0,0.5); z-index: 10000; 
+                display: flex; align-items: center; justify-content: center;
+            `;
+            
+            modal.innerHTML = `
+                <div style="background: white; padding: 2rem; border-radius: 12px; width: 90%; max-width: 500px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                    <h3 style="margin-bottom: 1.5rem; color: #333; text-align: center;">
+                        <i class="fas fa-user-plus"></i> Ajouter Contact
+                    </h3>
+                    <form id="contact-form">
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Nom du contact</label>
+                            <input type="text" id="new-contact-name" placeholder="Ex: Grand-mère Marie" style="width: 100%; padding: 0.75rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;" required>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Numéro de téléphone</label>
+                            <input type="tel" id="new-contact-phone" placeholder="Ex: 06 12 34 56 78" style="width: 100%; padding: 0.75rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;" required>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Type de contact</label>
+                            <select id="new-contact-type" style="width: 100%; padding: 0.75rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;">
+                                <option value="parent">Parent</option>
+                                <option value="family">Famille</option>
+                                <option value="friend">Ami(e)</option>
+                                <option value="school">École</option>
+                                <option value="medical">Médical</option>
+                                <option value="other">Autre</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                            <button type="button" id="cancel-new-contact-btn" style="flex: 1; padding: 0.75rem; background: #6c757d; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer;">
+                                <i class="fas fa-times"></i> Annuler
+                            </button>
+                            <button type="submit" style="flex: 1; padding: 0.75rem; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer;">
+                                <i class="fas fa-plus"></i> Ajouter
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Handle cancel button
+            document.getElementById('cancel-new-contact-btn').addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+            
+            // Handle form submission
+            document.getElementById('contact-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('new-contact-name').value.trim();
+                const phone = document.getElementById('new-contact-phone').value.trim();
+                const type = document.getElementById('new-contact-type').value;
+                
+                if (name && phone) {
+                    showNotification(`✅ Contact ajouté: ${name}`, 'success');
+                    document.body.removeChild(modal);
+                    console.log('New contact added:', { name, phone, type });
+                } else {
+                    showNotification('❌ Veuillez remplir tous les champs', 'error');
+                }
+            });
+            
+            // Focus on first input
+            setTimeout(() => {
+                document.getElementById('new-contact-name').focus();
+            }, 100);
+        }
+
+        function addFamilyContact() {
+            addContact();
+        }
+
+        function addProfessionalContact() {
+            addContact();
+        }
+
+        function callContact(phone) {
+            showNotification(`📞 Appel vers ${phone}...`, 'info');
+            setTimeout(() => {
+                showNotification(`📞 Appel en cours vers ${phone}`, 'success');
+            }, 1000);
+        }
+
+        function messageContact(name) {
+            showNotification(`💬 Envoi de message à ${name}...`, 'info');
+            setTimeout(() => {
+                showNotification(`✅ Message envoyé à ${name}`, 'success');
+            }, 1000);
+        }
+
+        function editContact(contactId) {
+            showNotification(`✏️ Modification du contact ${contactId}`, 'info');
+        }
+
+        // Zone Management Functions
+        function addZone() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+                background: rgba(0,0,0,0.5); z-index: 10000; 
+                display: flex; align-items: center; justify-content: center;
+            `;
+            
+            modal.innerHTML = `
+                <div style="background: white; padding: 2rem; border-radius: 12px; width: 90%; max-width: 600px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                    <h3 style="margin-bottom: 1.5rem; color: #333; text-align: center;">
+                        <i class="fas fa-map-marker-alt"></i> Créer une Zone Sûre
+                    </h3>
+                    <form id="zone-form">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                            <div>
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Nom de la zone</label>
+                                <input type="text" id="new-zone-name" placeholder="Ex: Maison de Grand-mère" style="width: 100%; padding: 0.75rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;" required>
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Type de zone</label>
+                                <select id="new-zone-type" style="width: 100%; padding: 0.75rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;">
+                                    <option value="home">Domicile</option>
+                                    <option value="school">École</option>
+                                    <option value="family">Famille</option>
+                                    <option value="activity">Activité</option>
+                                    <option value="medical">Médical</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Adresse</label>
+                            <input type="text" id="new-zone-address" placeholder="Ex: 42 Rue du Bonheur, Paris" style="width: 100%; padding: 0.75rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;" required>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Rayon de sécurité (mètres)</label>
+                            <input type="range" id="new-zone-radius" min="50" max="500" value="150" style="width: 100%;" oninput="document.getElementById('radius-value').textContent = this.value + 'm'">
+                            <div style="text-align: center; margin-top: 0.5rem; font-weight: bold; color: var(--primary);">
+                                <span id="radius-value">150m</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                            <button type="button" id="cancel-new-zone-btn" style="flex: 1; padding: 0.75rem; background: #6c757d; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer;">
+                                <i class="fas fa-times"></i> Annuler
+                            </button>
+                            <button type="submit" style="flex: 1; padding: 0.75rem; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer;">
+                                <i class="fas fa-plus"></i> Créer Zone
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            document.getElementById('cancel-new-zone-btn').addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+            
+            document.getElementById('zone-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('new-zone-name').value.trim();
+                const type = document.getElementById('new-zone-type').value;
+                const address = document.getElementById('new-zone-address').value.trim();
+                const radius = document.getElementById('new-zone-radius').value;
+                
+                if (name && address) {
+                    showNotification(`✅ Zone "${name}" créée avec succès !`, 'success');
+                    document.body.removeChild(modal);
+                    console.log('New zone created:', { name, type, address, radius });
+                } else {
+                    showNotification('❌ Veuillez remplir tous les champs obligatoires', 'error');
+                }
+            });
+            
+            setTimeout(() => {
+                document.getElementById('new-zone-name').focus();
+            }, 100);
+        }
+
+        function editZone(zoneId) {
+            showNotification(`✏️ Modification de la zone ${zoneId}`, 'info');
+        }
+
+        function deleteZone(zoneId) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette zone ?')) {
+                showNotification(`🗑️ Zone ${zoneId} supprimée`, 'success');
+            }
+        }
+
+        // Premium Functions
+        function upgradeToPremium() {
+            showNotification('🚀 Redirection vers la page de paiement...', 'info');
+            setTimeout(() => {
+                showNotification('💳 Simulation: Abonnement Premium activé !', 'success');
+            }, 2000);
+        }
+
+        function subscribeToPremium() {
+            upgradeToPremium();
+        }
+
+        function toggleFAQ(faqId) {
+            const content = document.getElementById(faqId + '-content');
+            const icon = document.getElementById(faqId + '-icon');
+            
+            if (content.style.display === 'none' || content.style.display === '') {
+                content.style.display = 'block';
+                icon.className = 'fas fa-chevron-down';
+            } else {
+                content.style.display = 'none';
+                icon.className = 'fas fa-chevron-right';
+            }
+        }
+
+        // Contact Form Functions
+        function submitContactForm() {
+            const form = document.getElementById('contact-form');
+            const formData = new FormData(form);
+            
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const subject = document.getElementById('contact-subject').value;
+            const message = document.getElementById('contact-message').value;
+            
+            if (name && email && subject && message) {
+                showNotification('📧 Message envoyé avec succès ! Nous vous répondrons sous 24h.', 'success');
+                form.reset();
+            } else {
+                showNotification('❌ Veuillez remplir tous les champs obligatoires', 'error');
+            }
+        }
     </script>
 </body>
 </html>
